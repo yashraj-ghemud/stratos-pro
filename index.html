@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>STRATOS Pro — Jet Flight</title>
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+<div id="view"></div>
+<div id="gfx"></div><div id="redout"></div><div id="blackout"></div>
+<canvas id="hud"></canvas>
+<canvas id="minimap" width="400" height="400"></canvas>
+<div id="mission" class="hidden"><div class="k" id="m-k"></div><div class="t" id="m-t"></div><div class="s" id="m-s"></div></div>
+<div id="landing-guide" class="hidden" aria-live="polite"><strong id="landing-stage"></strong><p id="landing-cue"></p><small id="landing-data"></small></div>
+<div id="callout"></div>
+<div id="toast"></div>
+<div id="help" class="hidden">
+  <h3>CONTROLS</h3>
+  <div class="grid">
+    <span>Pitch / Roll / Rudder</span><kbd>W S · A D · Q E</kbd>
+    <span>Throttle (past 100% = AB)</span><kbd>R / F · 1–0</kbd>
+    <span>Gear · Flaps · Speed brake</span><kbd>G · V · B</kbd>
+    <span>Wheel brakes</span><kbd>SPACE</kbd>
+    <span>Tailhook · Catapult launch</span><kbd>H · K</kbd>
+    <span>Cannon · Flares · Smoke</span><kbd>X · Z · N</kbd>
+    <span>Easy landing assist (default ON)</span><kbd>F3</kbd>
+    <span>Autopilot (alt + heading)</span><kbd>Y</kbd>
+    <span>Mouse stick on/off</span><kbd>U</kbd>
+    <span>Pitch trim (RAW mode)</span><kbd>[ ]</kbd>
+    <span>FCS: FBW ↔ RAW</span><kbd>F2</kbd>
+    <span>Engine start / stop</span><kbd>J</kbd>
+    <span>Canopy · Landing light</span><kbd>O · L</kbd>
+    <span>Camera · head look</span><kbd>C · drag</kbd>
+    <span>Map zoom</span><kbd>TAB</kbd>
+    <span>Time +1 h</span><kbd>T</kbd>
+    <span>Pause · Mute · Help</span><kbd>P · M · F1</kbd>
+  </div>
+</div>
+
+<div id="touch" class="hidden">
+  <div id="stickzone"></div>
+  <div id="thr"><span id="thr-v">0%</span><i id="thr-f"></i></div>
+  <div class="tb" id="tb-gear">GEAR</div><div class="tb" id="tb-flap">FLAPS</div><div class="tb" id="tb-brk">BRAKE</div>
+  <div class="tb" id="tb-hook">HOOK</div><div class="tb" id="tb-cat">LAUNCH</div><div class="tb" id="tb-gun">GUN</div>
+  <div class="tb" id="tb-cam">CAM</div><div class="tb" id="tb-pause">II</div>
+</div>
+<div id="stick"><i></i></div>
+
+<div id="loading" class="screen">
+  <div class="brand">STRATOS</div><div class="brand-sub">PRO · JET FLIGHT</div>
+  <div class="bar"><i id="load-bar"></i></div>
+  <div class="msg" id="load-msg">Starting…</div>
+</div>
+
+<div id="menu" class="screen hidden">
+  <div class="menu-top"><div class="brand small">STRATOS</div><div class="brand-sub">PRO · JET FLIGHT</div></div>
+  <div class="menu-body">
+    <div class="cards" id="cards"></div>
+    <div class="settings">
+      <div class="set"><label>SPAWN (free flight)</label><select id="s-spawn"></select></div>
+      <div class="set"><label>WEATHER</label><select id="s-weather"></select></div>
+      <div class="set"><label>TIME <span id="s-time-v"></span></label><input type="range" id="s-time" min="0" max="24" step="0.25" /></div>
+      <div class="set"><label>FLIGHT CONTROLS</label><select id="s-fcs"><option value="FBW">Fly-by-wire (protected)</option><option value="RAW">Raw / manual (stalls, spins, over-G)</option></select></div>
+      <div class="set"><label>GRAPHICS</label><div class="seg" id="s-q"><button data-q="low">LOW</button><button data-q="medium">MED</button><button data-q="high">HIGH</button></div></div>
+      <div class="set"><label>OPTIONS</label><div class="seg"><button id="s-mouse">MOUSE STICK</button><button id="s-invert">INVERT PITCH</button><button id="s-geff">G-EFFECTS</button></div></div>
+      <div class="note">Landing assist ON by default: line up, descend and centre controls. F3 toggles assist. Gear cannot break. F1 shows all controls · gamepad supported · textures: Poly Haven (CC0)</div>
+    </div>
+  </div>
+</div>
+
+<div id="pause" class="screen hidden">
+  <h2>PAUSED</h2>
+  <div class="row"><button class="btn" id="resume">RESUME</button><button class="btn alt" id="restart-p">RESTART</button><button class="btn alt" id="menu-p">MENU</button></div>
+</div>
+<div id="result" class="screen hidden">
+  <h2 id="r-title"></h2>
+  <div class="why" id="r-why"></div>
+  <div class="stats" id="r-stats"></div>
+  <div class="row"><button class="btn" id="restart">FLY AGAIN</button><button class="btn alt" id="menu-r">MENU</button></div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
