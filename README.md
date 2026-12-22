@@ -1,3 +1,5 @@
+![A jet flies over layered mountains at dawn while the flight instruments move](.github/readme-assets/hero.svg)
+
 # STRATOS Pro
 
 **[Play online on Cloudflare Pages](https://stratos-pro.pages.dev/)**
